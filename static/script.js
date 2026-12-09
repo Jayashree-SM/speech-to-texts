@@ -513,4 +513,47 @@ async function deleteTranscript(id) {
 
 
 // Load history when the dashboard opens
+
 loadHistory();
+
+
+function copyTranscript() {
+    const transcriptBox = document.getElementById("transcript");
+    const text = transcriptBox.value.trim();
+
+    if (!text) {
+        alert("There is no transcript to copy!");
+        return;
+    }
+
+    navigator.clipboard.writeText(text)
+        .then(() => {
+            alert("Transcript copied successfully!");
+        })
+        .catch(() => {
+            alert("Unable to copy transcript. Please try again.");
+        });
+}
+
+function downloadTranscript() {
+    const transcriptBox = document.getElementById("transcript");
+    const text = transcriptBox.value.trim();
+
+    if (!text) {
+        alert("There is no transcript to download!");
+        return;
+    }
+
+    const blob = new Blob([text], {
+        type: "text/plain"
+    });
+
+    const link = document.createElement("a");
+    link.href = URL.createObjectURL(blob);
+    link.download = "transcript.txt";
+
+    link.click();
+
+    URL.revokeObjectURL(link.href);
+}
+
