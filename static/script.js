@@ -143,6 +143,12 @@ function handleGeminiMessage(event) {
 
 // Start microphone and Gemini connection
 async function startRecording() {
+    const transcript = document.getElementById("transcript").value.trim();
+
+if (!transcript) {
+    alert("Please record or enter some text before saving!");
+    return;
+}
 
     try {
 
